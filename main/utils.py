@@ -29,7 +29,7 @@ def predict_price(input_dict, model,model_columns):
     input_df = input_df.reindex(columns=model_columns, fill_value=0)
 
     print("\nFinal model input:")
-    print(input_df.T)
+    #print(input_df.T)
 
     prediction = model.predict(input_df)
 

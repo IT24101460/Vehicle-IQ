@@ -47,6 +47,7 @@ def logout():
     logout_user()
     return redirect(url_for('home'))
 
+#my part
 @app.route("/predict", methods=["GET", "POST"])
 @login_required
 def predict():
@@ -169,7 +170,7 @@ def admin_feedback():
         feedbacks=feedbacks,
         active_nav='feedback'
     )
-
+# my part
 @app.route('/admin/predictions')
 @login_required
 def admin_predictions():

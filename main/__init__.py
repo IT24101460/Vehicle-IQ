@@ -1,9 +1,29 @@
-from flask import Flask
+from flask import Flask #framework
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
 from flask_login import LoginManager,current_user
-import pickle,os,json
+import pickle
 
+
+import numpy as np
+import sys
+
+# Fix for RandomState pickle issue
+if 'numpy.random._pickle' not in sys.modules:
+    import numpy.random._pickle
+
+def fix_randomstate():
+    try:
+        from numpy.random import RandomState
+        def _randomstate_ctor(*args):
+            return RandomState()
+        import numpy.random._pickle as rp
+        rp.__randomstate_ctor = _randomstate_ctor
+    except:
+        pass
+
+fix_randomstate()
+                                                                                           
 app = Flask(__name__)
 app.config['SECRET_KEY']='46ced26eca7241daacbd4280470e9612'
 app.config["SQLALCHEMY_DATABASE_URI"]="sqlite:///vehicle.db"

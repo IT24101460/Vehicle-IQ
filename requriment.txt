@@ -2,3 +2,12 @@ pip install email-validator
 pip install flask-login
 pip install flask-wtf
 pip install flask-bcrypt
+python -m pip install -r requirements.txt
+
+//error version 
+ 
+rmdir /s /q venv
+py -3.10 -m venv venv
+venv\Scripts\activate.bat
+python --version  // expected output = Python 3.10.x
+where python // ex.out= C:\123\Vehicle IQ\venv\Scripts\python.exe
